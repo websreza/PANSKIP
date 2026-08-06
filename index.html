@@ -1,1 +1,923 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yourlink-bypass link</title>
+    
+    <!-- SEO Meta Tags untuk Indeks Google -->
+    <meta name="robots" content="index, follow">
+    <meta name="description" content="Bypass link kamu dengan mudah tanpa iklan. Layanan pemintas tautan cepat, aman, dan tanpa gangguan iklan.">
+    <meta name="keywords" content="YourLink, bypass link, skip link, lewati iklan, bypass url, shortener bypass">
+    <meta name="author" content="YourLink">
 
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Yourlink-bypass link">
+    <meta property="og:description" content="Bypass link kamu dengan mudah tanpa iklan secara gratis dan cepat.">
+    <meta property="og:type" content="website">
+
+    <!-- Font Aesthetic (Plus Jakarta Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --text-main: #ffffff;
+            --text-sub: #94a3b8;
+            --bubble-bg: rgba(255, 255, 255, 0.05);
+            --bubble-border: rgba(255, 255, 255, 0.12);
+            --bubble-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.15);
+            --accent-glow: rgba(99, 102, 241, 0.4);
+            --grid-line: rgba(255, 255, 255, 0.05);
+            --btn-grad: linear-gradient(135deg, #6366f1, #a855f7);
+            --drawer-bg: rgba(15, 23, 42, 0.95);
+        }
+
+        [data-theme="light"] {
+            --bg-color: #f1f5f9;
+            --text-main: #0f172a;
+            --text-sub: #475569;
+            --bubble-bg: rgba(255, 255, 255, 0.65);
+            --bubble-border: rgba(255, 255, 255, 0.8);
+            --bubble-shadow: 0 15px 35px rgba(0, 0, 0, 0.06), inset 0 2px 4px rgba(255, 255, 255, 0.8);
+            --accent-glow: rgba(99, 102, 241, 0.2);
+            --grid-line: rgba(255, 255, 255, 0.6);
+            --btn-grad: linear-gradient(135deg, #4f46e5, #9333ea);
+            --drawer-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        /* Hilangkan Efek Highlight/Biru-Biru Saat Ditekan di Seluruh Elemen */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: background 0.4s ease, color 0.4s ease, border 0.4s ease, box-shadow 0.4s ease;
+            -webkit-tap-highlight-color: transparent !important;
+            outline: none !important;
+            user-select: none;
+        }
+
+        /* Agar teks input tetap bisa diklik & diketik */
+        input {
+            user-select: text !important;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 20px;
+        }
+
+        /* Background Garis-Garis Putih (Grid Pattern) */
+        .grid-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        /* Gelembung Glow Dekoratif */
+        .glow-orb {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: var(--accent-glow);
+            filter: blur(100px);
+            border-radius: 50%;
+            z-index: -1;
+            animation: floatGlow 8s infinite alternate ease-in-out;
+        }
+
+        @keyframes floatGlow {
+            0% { transform: translate(-10%, -10%) scale(1); }
+            100% { transform: translate(10%, 10%) scale(1.2); }
+        }
+
+        /* Top Navigation Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 100;
+        }
+
+        /* Menu Titik Tiga (Left) */
+        .menu-btn {
+            background: var(--bubble-bg);
+            border: 1px solid var(--bubble-border);
+            backdrop-filter: blur(12px);
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--bubble-shadow);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .menu-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .menu-btn svg {
+            fill: var(--text-main);
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Layout Pembungkus Terpisah */
+        .main-wrapper {
+            width: 100%;
+            max-width: 650px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 80px;
+            margin-bottom: 40px;
+        }
+
+        /* Kotak Terpisah 1: Header Brand */
+        .header-card {
+            background: var(--bubble-bg);
+            border: 1px solid var(--bubble-border);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 32px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--bubble-shadow);
+            animation: containerAppear 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Kotak Terpisah 2: Deskripsi & Form */
+        .content-card {
+            background: var(--bubble-bg);
+            border: 1px solid var(--bubble-border);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 32px;
+            padding: 40px 35px;
+            text-align: center;
+            box-shadow: var(--bubble-shadow);
+            animation: containerAppear 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes containerAppear {
+            0% { opacity: 0; transform: translateY(30px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Title YourLink */
+        .brand-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: var(--btn-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+        .sub-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
+
+        .description {
+            font-size: 0.95rem;
+            color: var(--text-sub);
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* Input Group (Bypass Form) */
+        .input-box {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+        }
+
+        .input-field-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 18px 22px 18px 50px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--bubble-border);
+            border-radius: 50px;
+            color: var(--text-main);
+            font-size: 1rem;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+            transition: border 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .input-field::placeholder {
+            color: var(--text-sub);
+            opacity: 0.7;
+        }
+
+        .input-field:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            fill: var(--text-sub);
+        }
+
+        /* Bubble Button */
+        .btn-bypass {
+            background: var(--btn-grad);
+            color: #ffffff;
+            border: none;
+            padding: 18px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            cursor: pointer;
+            box-shadow: 0 10px 25px var(--accent-glow), inset 0 2px 4px rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-bypass:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 30px var(--accent-glow), inset 0 2px 4px rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-bypass:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        .btn-bypass:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Logo Custom Buatan khusus tombol Bypass */
+        .btn-bypass-logo {
+            width: 22px;
+            height: 22px;
+            fill: #ffffff;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+
+        /* Result Container */
+        .result-box {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--bubble-border);
+            border-radius: 20px;
+            text-align: left;
+            word-break: break-all;
+        }
+
+        .result-box.active {
+            display: block;
+        }
+
+        .result-title {
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .result-url {
+            color: #6366f1;
+            font-weight: 700;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .btn-copy {
+            background: var(--bubble-bg);
+            border: 1px solid var(--bubble-border);
+            color: var(--text-main);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: var(--bubble-shadow);
+        }
+
+        /* Side Navigation Drawer (Dashboard) */
+        .drawer-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            z-index: 150;
+        }
+
+        .drawer-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .drawer {
+            position: fixed;
+            top: 0;
+            left: -320px;
+            width: 300px;
+            height: 100%;
+            background: var(--drawer-bg);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid var(--bubble-border);
+            box-shadow: 10px 0 30px rgba(0, 0, 0, 0.3);
+            z-index: 200;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            transition: left 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .drawer.active {
+            left: 0;
+        }
+
+        .drawer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--bubble-border);
+        }
+
+        .drawer-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .close-btn {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            fill: var(--text-main);
+            display: flex;
+            align-items: center;
+            padding: 5px;
+        }
+
+        .menu-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* Bubble Navigation Buttons */
+        .nav-item-btn {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+            padding: 14px 20px;
+            background: var(--bubble-bg);
+            border: 1px solid var(--bubble-border);
+            border-radius: 50px;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            box-shadow: var(--bubble-shadow);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .nav-item-btn:hover {
+            transform: translateX(5px);
+            border-color: #6366f1;
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .nav-item-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--text-main);
+        }
+
+        /* Modal FAQ & Custom Alert Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 300;
+            padding: 20px;
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: var(--drawer-bg);
+            border: 1px solid var(--bubble-border);
+            border-radius: 28px;
+            padding: 30px;
+            width: 100%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--bubble-shadow);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .faq-item {
+            margin-bottom: 15px;
+            padding: 15px 20px;
+            background: var(--bubble-bg);
+            border: 1px solid var(--bubble-border);
+            border-radius: 16px;
+            text-align: left;
+        }
+
+        .faq-q {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 5px;
+            color: #6366f1;
+        }
+
+        .faq-a {
+            font-size: 0.9rem;
+            color: var(--text-sub);
+            line-height: 1.5;
+        }
+
+        .modal-content::-webkit-scrollbar {
+            width: 6px;
+        }
+        .modal-content::-webkit-scrollbar-thumb {
+            background: var(--bubble-border);
+            border-radius: 10px;
+        }
+
+        /* Custom Alert Dialog di Tengah Layar */
+        .alert-box {
+            background: var(--drawer-bg);
+            border: 1px solid var(--bubble-border);
+            border-radius: 28px;
+            padding: 30px 25px;
+            width: 90%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: var(--bubble-shadow);
+            position: relative;
+            transform: scale(0.85);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal.active .alert-box {
+            transform: scale(1);
+        }
+
+        .alert-close-x {
+            position: absolute;
+            top: 18px;
+            right: 20px;
+            background: var(--bubble-bg);
+            border: 1px solid var(--bubble-border);
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            fill: var(--text-main);
+            transition: transform 0.2s ease;
+        }
+
+        .alert-close-x:hover {
+            transform: scale(1.1);
+        }
+
+        .alert-icon-wrap {
+            width: 60px;
+            height: 60px;
+            background: var(--bubble-bg);
+            border: 1px solid var(--bubble-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            box-shadow: var(--bubble-shadow);
+        }
+
+        .alert-icon-wrap svg {
+            width: 30px;
+            height: 30px;
+            fill: #6366f1;
+        }
+
+        .alert-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .alert-desc {
+            font-size: 0.9rem;
+            color: var(--text-sub);
+            line-height: 1.5;
+            margin-bottom: 22px;
+            word-break: break-all;
+        }
+
+        .alert-btn-ok {
+            background: var(--btn-grad);
+            color: #ffffff;
+            border: none;
+            width: 100%;
+            padding: 12px 0;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            box-shadow: 0 8px 20px var(--accent-glow);
+            transition: transform 0.2s ease;
+        }
+
+        .alert-btn-ok:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Grid Lines -->
+    <div class="grid-background"></div>
+    <div class="glow-orb"></div>
+
+    <!-- Header Navigation -->
+    <header>
+        <!-- Tombol Titik Tiga (Left Menu) -->
+        <button class="menu-btn" id="openDrawer" aria-label="Buka Menu Dashboard">
+            <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="5" r="2"/>
+                <circle cx="12" cy="12" r="2"/>
+                <circle cx="12" cy="19" r="2"/>
+            </svg>
+        </button>
+    </header>
+
+    <!-- Main Container dengan 2 Card Terpisah -->
+    <main class="main-wrapper">
+        <!-- Card 1: Title Brand Terpisah -->
+        <div class="header-card">
+            <h1 class="brand-title">YourLink</h1>
+        </div>
+
+        <!-- Card 2: Deskripsi & Form Terpisah -->
+        <div class="content-card">
+            <h2 class="sub-title">Bypass link kamu dengan mudah tanpa iklan.</h2>
+
+            <p class="description">
+                Lewati berbagai rintangan tautan, iklan pengetat waktu, dan halaman bertumpuk dalam satu klik sederhana. Cepat, aman, otomatis, dan tanpa perlu menunggu penghitung waktu mundur.
+            </p>
+
+            <form class="input-box" onsubmit="event.preventDefault(); handleBypass();">
+                <div class="input-field-wrapper">
+                    <svg class="input-icon" viewBox="0 0 24 24">
+                        <path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/>
+                    </svg>
+                    <input type="url" class="input-field" id="urlInput" placeholder="Tempelkan URL link yang ingin di-bypass di sini..." required>
+                </div>
+                
+                <button type="submit" class="btn-bypass" id="submitBtn">
+                    <svg class="btn-bypass-logo" viewBox="0 0 24 24">
+                        <path d="M11 15H6l7-14v8h5l-7 14v-8z"/>
+                    </svg>
+                    <span id="btnText">Bypass Link Sekarang</span>
+                </button>
+            </form>
+
+            <!-- Container Hasil Bypass -->
+            <div class="result-box" id="resultBox">
+                <div class="result-title">HASIL BYPASS URL:</div>
+                <a href="#" target="_blank" class="result-url" id="resultLink"></a>
+                <button class="btn-copy" onclick="copyResult()">Salin Link</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Side Navigation Drawer (Dashboard Side Menu) -->
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+    <aside class="drawer" id="drawer">
+        <div class="drawer-header">
+            <span class="drawer-title">Dashboard Menu</span>
+            <button class="close-btn" id="closeDrawer">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                    <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                </svg>
+            </button>
+        </div>
+
+        <nav class="menu-list">
+            <!-- FAQ Button -->
+            <button class="nav-item-btn" id="openFaq">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 16h-2v-2h2v2zm1.07-7.75l-.9.92C12.45 11.9 12 12.5 12 14h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/>
+                </svg>
+                <span>FAQ</span>
+            </button>
+
+            <!-- CS WhatsApp Redirect Button -->
+            <a href="https://wa.me/6283139863736?text=Halo%20CS%20YourLink,%20saya%20butuh%20bantuan." target="_blank" class="nav-item-btn">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2a10 10 0 0 0-8.94 14.5L2 22l5.63-1.48A10 10 0 1 0 12 2zm0 18a7.96 7.96 0 0 1-4.07-1.11l-.29-.17-3.03.8.81-2.95-.19-.31A7.95 7.95 0 1 1 12 20zm4.38-5.91c-.24-.12-1.43-.71-1.65-.79-.22-.08-.38-.12-.54.12s-.63.79-.77.95-.28.18-.52.06a6.58 6.58 0 0 1-1.94-1.2 7.27 7.27 0 0 1-1.34-1.67c-.14-.24 0-.37.11-.49.11-.11.24-.28.37-.42s.16-.24.24-.4.04-.31-.02-.43c-.06-.12-.54-1.31-.74-1.8-.2-.47-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.3s-.86.84-.86 2.05.88 2.38 1 2.54c.12.16 1.73 2.64 4.19 3.7.59.25 1.05.4 1.41.51.59.19 1.13.16 1.56.1.48-.07 1.43-.59 1.63-1.15.2-.57.2-1.06.14-1.15-.06-.1-.22-.16-.46-.28z"/>
+                </svg>
+                <span>CONTACT CS</span>
+            </a>
+
+            <!-- Mode Switcher (LIGHT / DARK) -->
+            <button class="nav-item-btn" id="themeToggle">
+                <svg id="themeIcon" viewBox="0 0 24 24">
+                    <path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/>
+                </svg>
+                <span id="themeLabel">LIGHT</span>
+            </button>
+        </nav>
+    </aside>
+
+    <!-- Modal FAQ Container (10 Items) -->
+    <div class="modal" id="faqModal">
+        <div class="modal-content">
+            <div class="drawer-header">
+                <span class="drawer-title">Pertanyaan Umum (FAQ)</span>
+                <button class="close-btn" id="closeFaq">
+                    <svg width="24" height="24" viewBox="0 0 24 24">
+                        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q">1. Apa itu YourLink?</div>
+                <div class="faq-a">YourLink adalah platform pemintas tautan (link bypass) yang membantu kamu menuju ke tujuan akhir link tanpa terganggu oleh iklan bertumpuk.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">2. Apakah layanan ini gratis?</div>
+                <div class="faq-a">Ya, seluruh layanan bypass tautan di YourLink dapat digunakan secara 100% gratis kapan saja.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">3. Bagaimana cara kerja sistem bypass ini?</div>
+                <div class="faq-a">Sistem kami secara otomatis menganalisis skrip halaman pendek dan mengekstrak URL tujuan asli secara aman.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">4. Apakah data pribadi saya aman?</div>
+                <div class="faq-a">Sangat aman. Kami tidak menyimpan histori penelusuran atau informasi pribadi pengguna.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">5. Jenis link apa saja yang didukung?</div>
+                <div class="faq-a">Hampir seluruh tautan berpendek iklan populer, seperti url-shortener umum, dibypass dengan cepat oleh sistem kami.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">6. Mengapa proses bypass kadang gagal?</div>
+                <div class="faq-a">Kegagalan bisa terjadi jika tautan awal sudah rusak, kedaluwarsa, atau penyedia link telah memperbarui sistem keamanan mereka.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">7. Apakah saya harus mendaftar akun?</div>
+                <div class="faq-a">Tidak perlu. Kamu bisa langsung menempelkan tautan dan melakukan bypass tanpa registrasi.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">8. Berapa lama waktu proses bypass?</div>
+                <div class="faq-a">Proses berjalan sangat cepat, rata-rata hanya membutuhkan waktu 1 hingga 3 detik.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">9. Apa yang harus saya lakukan jika menemukan bug?</div>
+                <div class="faq-a">Kamu dapat langsung menghubungi Customer Service kami melalui tombol "CONTACT CS" di menu dashboard.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">10. Bisakah akses web ini di HP dan PC?</div>
+                <div class="faq-a">Tentu saja! Antarmuka YourLink dirancang responsif dan tampil cantik di semua jenis layar perangkat.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Alert Pop-up Modal di Tengah Layar -->
+    <div class="modal" id="customAlert">
+        <div class="alert-box">
+            <button class="alert-close-x" id="closeAlertX">
+                <svg width="18" height="18" viewBox="0 0 24 24">
+                    <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                </svg>
+            </button>
+
+            <div class="alert-icon-wrap">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                </svg>
+            </div>
+
+            <div class="alert-title">Notifikasi Bypass</div>
+            <div class="alert-desc" id="alertText">Proses sedang berjalan...</div>
+
+            <button class="alert-btn-ok" id="closeAlertOk">Mengerti</button>
+        </div>
+    </div>
+
+    <!-- JavaScript Handling -->
+    <script>
+        // DOM Elements
+        const openDrawer = document.getElementById('openDrawer');
+        const closeDrawer = document.getElementById('closeDrawer');
+        const drawer = document.getElementById('drawer');
+        const drawerOverlay = document.getElementById('drawerOverlay');
+
+        const openFaq = document.getElementById('openFaq');
+        const closeFaq = document.getElementById('closeFaq');
+        const faqModal = document.getElementById('faqModal');
+
+        const customAlert = document.getElementById('customAlert');
+        const alertText = document.getElementById('alertText');
+        const closeAlertX = document.getElementById('closeAlertX');
+        const closeAlertOk = document.getElementById('closeAlertOk');
+
+        const themeToggle = document.getElementById('themeToggle');
+        const themeLabel = document.getElementById('themeLabel');
+        const themeIcon = document.getElementById('themeIcon');
+        const htmlTag = document.documentElement;
+
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = document.getElementById('btnText');
+        const resultBox = document.getElementById('resultBox');
+        const resultLink = document.getElementById('resultLink');
+
+        // Drawer Controls
+        openDrawer.addEventListener('click', () => {
+            drawer.classList.add('active');
+            drawerOverlay.classList.add('active');
+        });
+
+        const hideDrawer = () => {
+            drawer.classList.remove('active');
+            drawerOverlay.classList.remove('active');
+        };
+
+        closeDrawer.addEventListener('click', hideDrawer);
+        drawerOverlay.addEventListener('click', hideDrawer);
+
+        // FAQ Modal Controls
+        openFaq.addEventListener('click', () => {
+            hideDrawer();
+            faqModal.classList.add('active');
+        });
+
+        closeFaq.addEventListener('click', () => {
+            faqModal.classList.remove('active');
+        });
+
+        faqModal.addEventListener('click', (e) => {
+            if (e.target === faqModal) {
+                faqModal.classList.remove('active');
+            }
+        });
+
+        // Custom Alert Controls
+        function showAlert(msg) {
+            alertText.textContent = msg;
+            customAlert.classList.add('active');
+        }
+
+        function hideAlert() {
+            customAlert.classList.remove('active');
+        }
+
+        closeAlertX.addEventListener('click', hideAlert);
+        closeAlertOk.addEventListener('click', hideAlert);
+
+        customAlert.addEventListener('click', (e) => {
+            if (e.target === customAlert) {
+                hideAlert();
+            }
+        });
+
+        // Theme Toggle (Light/Dark Mode)
+        const sunIcon = `<path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/>`;
+        const moonIcon = `<path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4C12.92 3.04 12.46 3 12 3z"/>`;
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = htmlTag.getAttribute('data-theme');
+            if (currentTheme === 'dark') {
+                htmlTag.setAttribute('data-theme', 'light');
+                themeLabel.textContent = 'DARK';
+                themeIcon.innerHTML = moonIcon;
+            } else {
+                htmlTag.setAttribute('data-theme', 'dark');
+                themeLabel.textContent = 'LIGHT';
+                themeIcon.innerHTML = sunIcon;
+            }
+        });
+
+        // Integrasi API Bypass Asli
+        async function handleBypass() {
+            const inputUrl = document.getElementById('urlInput').value.trim();
+            if (!inputUrl) return;
+
+            // Update UI State Loading
+            submitBtn.disabled = true;
+            btnText.textContent = "Memproses...";
+            resultBox.classList.remove('active');
+
+            try {
+                const apiUrl = `https://api.kyzzz.xyz/api/bypass/bypass2?url=${encodeURIComponent(inputUrl)}&apikey=kyzz73447047341593`;
+                const response = await fetch(apiUrl);
+                const data = await response.json();
+
+                if (data.status && data.result && data.result.direct) {
+                    const directUrl = data.result.direct;
+                    resultLink.href = directUrl;
+                    resultLink.textContent = directUrl;
+                    resultBox.classList.add('active');
+                    showAlert('Berhasil memintas tautan! Tautan langsung tersedia di bawah.');
+                } else {
+                    showAlert('Gagal memintas link. Pastikan URL valid atau coba link lainnya.');
+                }
+            } catch (err) {
+                showAlert('Terjadi kesalahan jaringan/sistem saat menghubungi API.');
+            } finally {
+                submitBtn.disabled = false;
+                btnText.textContent = "Bypass Link Sekarang";
+            }
+        }
+
+        function copyResult() {
+            const link = resultLink.textContent;
+            if(link) {
+                navigator.clipboard.writeText(link);
+                showAlert('Link berhasil disalin ke clipboard!');
+            }
+        }
+    </script>
+</body>
+</html>
